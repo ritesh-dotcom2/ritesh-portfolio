@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RITESH.DEV — Freelance Web Developer Portfolio</title>
+  <meta name="description" content="Solo freelance web developer building static websites, informative business sites, e-commerce stores, custom CRM & partner portals, and securing existing websites using PHP/MySQL, WordPress, React, HTML & CSS." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            pitch: '#08090a',
+            limeGlow: '#ccff00',
+            mintSoft: '#a7f3d0',
+            cyanGlow: '#a5f3fc',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Smooth scrolling & crisp rendering */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #ffffff;
+      color: #0a0a0a;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Aurora mesh gradients matching reference aesthetic */
+    .aurora-hero {
+      background:
+        radial-gradient(ellipse 58% 60% at 8% 12%, rgba(167, 243, 208, 0.72) 0%, rgba(165, 243, 252, 0.35) 38%, rgba(255, 255, 255, 0) 70%),
+        radial-gradient(ellipse 46% 52% at 96% 88%, rgba(204, 255, 0, 0.85) 0%, rgba(190, 242, 100, 0.42) 42%, rgba(255, 255, 255, 0) 72%),
+        radial-gradient(ellipse 38% 36% at 72% 18%, rgba(204, 255, 0, 0.16) 0%, rgba(255, 255, 255, 0) 70%),
+        #ffffff;
+    }
+
+    .aurora-about {
+      background:
+        radial-gradient(ellipse 48% 58% at 0% 10%, rgba(204, 255, 0, 0.82) 0%, rgba(163, 230, 53, 0.32) 45%, rgba(255, 255, 255, 0) 72%),
+        radial-gradient(ellipse 52% 62% at 100% 12%, rgba(167, 243, 208, 0.75) 0%, rgba(165, 243, 252, 0.32) 45%, rgba(255, 255, 255, 0) 72%),
+        #ffffff;
+    }
+
+    .aurora-testimonials {
+      background:
+        radial-gradient(ellipse 50% 60% at 4% 92%, rgba(167, 243, 208, 0.72) 0%, rgba(165, 243, 252, 0.35) 45%, rgba(255, 255, 255, 0) 72%),
+        radial-gradient(ellipse 48% 58% at 96% 14%, rgba(204, 255, 0, 0.78) 0%, rgba(190, 242, 100, 0.32) 44%, rgba(255, 255, 255, 0) 72%),
+        #ffffff;
+    }
+
+    /* Bold black highlight pills inside headings */
+    .word-pill {
+      display: inline-block;
+      background-color: #08090a;
+      color: #ffffff;
+      border-radius: 0.24em;
+      padding: 0.02em 0.24em 0.06em;
+      line-height: 1.06;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      vertical-align: baseline;
+      box-decoration-break: clone;
+    }
+
+    /* Subtle tilted strategy card in Work Process */
+    .strategy-tilt {
+      transform: rotate(2.4deg);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .strategy-tilt:hover {
+      transform: rotate(0deg) translateY(-4px);
+      box-shadow: 0 22px 48px -12px rgba(204, 255, 0, 0.35);
+    }
+
+    /* Horizontal scroll snapping for services cards */
+    .services-track {
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    .services-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Subtle pill capsule hover lift */
+    .capsule-badge {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .capsule-badge:hover {
+      transform: translateY(-4px) rotate(0deg) !important;
+      z-index: 20;
+      box-shadow: 0 14px 28px -8px rgba(0, 0, 0, 0.16);
+    }
+  </style>
+</head>
+<body class="bg-white text-[#0a0a0a]">
+
+  <!-- ==================== 1. STICKY TOP NAVIGATION ==================== -->
+  <header class="sticky top-0 z-50 w-full backdrop-blur-md bg-white/80 border-b border-black/[0.06]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Wordmark -->
+      <a href="#home" class="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.04em] text-[#08090a] flex items-center">
+        RITESH<span class="text-[#08090a]">.DEV</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-[15px] font-medium text-[#1f2937]">
+        <a href="#home" class="hover:text-black transition-colors">Home</a>
+        <a href="#services" class="hover:text-black transition-colors">Services</a>
+        <a href="#about" class="hover:text-black transition-colors">About</a>
+        <a href="#process" class="hover:text-black transition-colors">Process</a>
+      </nav>
+
+      <!-- Right Pill CTA Button -->
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="group inline-flex items-center gap-2.5 pl-2 pr-5 py-1.5 rounded-full border border-[#08090a] bg-white hover:bg-[#08090a] hover:text-white transition-all duration-200 text-sm font-semibold">
+          <span class="w-8 h-8 rounded-full border border-[#08090a] group-hover:border-white/40 group-hover:bg-[#ccff00] group-hover:text-black flex items-center justify-center transition-colors">
+            <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </span>
+          <span>Start Project</span>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden w-10 h-10 rounded-full border border-black/15 flex items-center justify-center hover:bg-black/5 transition-colors">
+          <svg id="menuIconOpen" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-black/[0.06] bg-white/95 backdrop-blur-lg">
+      <div class="px-6 py-4 flex flex-col gap-3 text-base font-medium text-[#111827]">
+        <a href="#home" class="mobile-nav-link py-2">Home</a>
+        <a href="#services" class="mobile-nav-link py-2">Services</a>
+        <a href="#about" class="mobile-nav-link py-2">About</a>
+        <a href="#process" class="mobile-nav-link py-2">Process</a>
+        <a href="#testimonials" class="mobile-nav-link py-2">Testimonials</a>
+        <a href="#contact" class="mobile-nav-link py-2 text-black font-semibold">Start Project &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="home" class="aurora-hero relative pt-12 pb-16 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <!-- Big Bold Display Headline -->
+        <h1 class="font-display font-extrabold text-[clamp(2.5rem,6.2vw,5.4rem)] leading-[1.12] tracking-[-0.035em] text-[#08090a] max-w-5xl">
+          Trusted <span class="word-pill">Partner</span> for<br class="hidden sm:inline" />
+          Your Website <span class="word-pill">Develop.</span>
+        </h1>
+
+        <!-- Lower Hero Grid: Vertical Social Strip (Left) + Copy & CTA (Center-Right) -->
+        <div class="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
+          <!-- Left Vertical Social Sidebar -->
+          <div class="md:col-span-3 flex md:flex-col items-center md:items-start gap-5 md:gap-4 order-2 md:order-1">
+            <div class="flex md:flex-col items-center gap-4">
+              <!-- GitHub -->
+              <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub" class="w-9 h-9 rounded-full border border-black/15 bg-white/70 hover:bg-[#08090a] hover:text-white flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+                </svg>
+              </a>
+              <!-- LinkedIn -->
+              <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn" class="w-9 h-9 rounded-full border border-black/15 bg-white/70 hover:bg-[#08090a] hover:text-white flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+                </svg>
+              </a>
+              <!-- Email -->
+              <a href="mailto:ritesh28022000@gmail.com" aria-label="Email" class="w-9 h-9 rounded-full border border-black/15 bg-white/70 hover:bg-[#08090a] hover:text-white flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </a>
+            </div>
+            <!-- Vertical Divider + Handle -->
+            <div class="hidden md:flex flex-col items-center gap-3 pl-3.5">
+              <span class="w-px h-10 bg-black/30"></span>
+              <span class="text-xs font-semibold tracking-wide text-[#08090a] [writing-mode:vertical-rl] rotate-180">@riteshkumar</span>
+            </div>
+            <span class="md:hidden text-xs font-semibold tracking-wide text-[#08090a]">@riteshkumar</span>
+          </div>
+
+          <!-- Center/Right Subtext & Call Pill Button -->
+          <div class="md:col-span-9 order-1 md:order-2 md:pl-6 max-w-2xl">
+            <p class="text-base sm:text-lg md:text-[19px] leading-relaxed text-[#1f2937] font-medium">
+              Building fast, secure websites, high-converting e-commerce stores, and custom CRM &amp; partner portals—crafted directly with PHP/MySQL, WordPress, React, HTML &amp; CSS.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+              <a href="#contact" class="group inline-flex items-center gap-3 pl-2 pr-6 py-2 rounded-full border border-[#08090a] bg-white hover:bg-[#08090a] hover:text-white transition-all duration-200 text-sm sm:text-[15px] font-semibold shadow-sm">
+                <span class="w-10 h-10 rounded-full border border-[#08090a] group-hover:border-[#ccff00] group-hover:bg-[#ccff00] group-hover:text-black flex items-center justify-center transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </span>
+                <span>Schedule a Call</span>
+              </a>
+
+              <a href="#services" class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold text-[#08090a] hover:bg-black/5 transition-colors">
+                <span>Explore services</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 5v14"></path>
+                  <path d="m19 12-7 7-7-7"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SERVICES / SKILLS SECTION (PITCH BLACK CARD) ==================== -->
+    <section id="services" class="px-3 sm:px-6 lg:px-8 -mt-4 relative z-10">
+      <div class="max-w-[1380px] mx-auto bg-pitch text-white rounded-[28px] px-6 py-14 sm:px-12 sm:py-20 lg:px-16">
+        <!-- Top Pill Badge -->
+        <div class="inline-flex items-center gap-2.5 pr-4 pl-1.5 py-1.5 rounded-full border border-white/25 text-xs sm:text-sm font-medium text-white/90">
+          <span class="w-6 h-6 rounded-full border border-white/30 flex items-center justify-center">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14"></path>
+              <path d="m19 12-7 7-7-7"></path>
+            </svg>
+          </span>
+          <span>Why Choose me</span>
+        </div>
+
+        <!-- Header Row: Left Heading + Right Copy & Arrows -->
+        <div class="mt-8 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+          <h2 class="font-display font-bold text-[clamp(2rem,4vw,3.3rem)] leading-[1.12] tracking-[-0.03em] max-w-md">
+            My Extensive List of Services
+          </h2>
+
+          <div class="flex flex-col sm:flex-row sm:items-end gap-6 lg:gap-8">
+            <p class="text-white/65 text-sm sm:text-[15px] leading-relaxed max-w-xs">
+              Practical, maintainable web development tailored for speed, reliability, and clear business outcomes.
+            </p>
+            <!-- Circular Prev / Next Arrow Controls -->
+            <div class="flex items-center gap-3 shrink-0">
+              <button id="servicesPrev" aria-label="Previous services" class="w-11 h-11 rounded-full border border-white/25 hover:border-[#ccff00] hover:bg-[#ccff00] hover:text-black flex items-center justify-center transition-colors">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 12H5"></path>
+                  <path d="m11 18-6-6 6-6"></path>
+                </svg>
+              </button>
+              <button id="servicesNext" aria-label="Next services" class="w-11 h-11 rounded-full border border-white/25 hover:border-[#ccff00] hover:bg-[#ccff00] hover:text-black flex items-center justify-center transition-colors">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"></path>
+                  <path d="m13 6 6 6-6 6"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Core Freelance Service Cards (Scrollable carousel on desktop, clean grid wrap option) -->
+        <div id="servicesTrack" class="services-track mt-12 grid grid-flow-col auto-cols-[88%] sm:auto-cols-[46%] lg:auto-cols-[31.5%] gap-5 overflow-x-auto pb-2 snap-x snap-mandatory">
+          <!-- 1. Static Website -->
+          <article class="snap-start bg-white/[0.04] hover:bg-white/[0.07] border border-white/[0.09] hover:border-[#ccff00]/40 rounded-[22px] p-7 transition-all duration-200 flex flex-col justify-between min-h-[270px]">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center mb-6">
+                <svg class="w-7 h-7 text-[#ccff00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-xl mb-3">Static Website</h3>
+              <p class="text-white/65 text-sm leading-relaxed">
+                Ultra-fast, mobile-first landing pages and portfolios engineered for instant load times and clean SEO markup.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 text-xs font-medium text-[#ccff00]">
+              HTML / CSS · React · Zero bloat
+            </div>
+          </article>
+
+          <!-- 2. Informative Website -->
+          <article class="snap-start bg-white/[0.04] hover:bg-white/[0.07] border border-white/[0.09] hover:border-[#ccff00]/40 rounded-[22px] p-7 transition-all duration-200 flex flex-col justify-between min-h-[270px]">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center mb-6">
+                <svg class="w-7 h-7 text-[#ccff00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                  <path d="M3 9h18"></path>
+                  <path d="M9 21V9"></path>
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-xl mb-3">Informative Website</h3>
+              <p class="text-white/65 text-sm leading-relaxed">
+                Structured multi-page business websites with clear navigation, lead capture forms, and strong on-page SEO foundations.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 text-xs font-medium text-[#ccff00]">
+              WordPress · Custom PHP · Responsive
+            </div>
+          </article>
+
+          <!-- 3. Website Management -->
+          <article class="snap-start bg-white/[0.04] hover:bg-white/[0.07] border border-white/[0.09] hover:border-[#ccff00]/40 rounded-[22px] p-7 transition-all duration-200 flex flex-col justify-between min-h-[270px]">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center mb-6">
+                <svg class="w-7 h-7 text-[#ccff00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-xl mb-3">Website Management</h3>
+              <p class="text-white/65 text-sm leading-relaxed">
+                Ongoing content updates, plugin/core maintenance, speed tuning, backups, and fast troubleshooting when issues arise.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 text-xs font-medium text-[#ccff00]">
+              Backups · Speed Tuning · Uptime
+            </div>
+          </article>
+
+          <!-- 4. E-Commerce Website -->
+          <article class="snap-start bg-white/[0.04] hover:bg-white/[0.07] border border-white/[0.09] hover:border-[#ccff00]/40 rounded-[22px] p-7 transition-all duration-200 flex flex-col justify-between min-h-[270px]">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center mb-6">
+                <svg class="w-7 h-7 text-[#ccff00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="9" cy="21" r="1"></circle>
+                  <circle cx="20" cy="21" r="1"></circle>
+                  <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-xl mb-3">E-Commerce Website</h3>
+              <p class="text-white/65 text-sm leading-relaxed">
+                Complete online stores with product catalogues, cart and checkout flows, inventory management, and payment gateway setup.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 text-xs font-medium text-[#ccff00]">
+              WooCommerce · Custom PHP · Payments
+            </div>
+          </article>
+
+          <!-- 5. Web Application (CRM, Partner Portal) -->
+          <article class="snap-start bg-white/[0.04] hover:bg-white/[0.07] border border-white/[0.09] hover:border-[#ccff00]/40 rounded-[22px] p-7 transition-all duration-200 flex flex-col justify-between min-h-[270px]">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center mb-6">
+                <svg class="w-7 h-7 text-[#ccff00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-xl mb-3">Web Application (CRM, Partner Portal)</h3>
+              <p class="text-white/65 text-sm leading-relaxed">
+                Custom dashboards, lead management CRMs, role-based partner portals, and database-driven internal workflows.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 text-xs font-medium text-[#ccff00]">
+              PHP/MySQL · React · Role-Based Auth
+            </div>
+          </article>
+
+          <!-- 6. Website Security -->
+          <article class="snap-start bg-white/[0.04] hover:bg-white/[0.07] border border-white/[0.09] hover:border-[#ccff00]/40 rounded-[22px] p-7 transition-all duration-200 flex flex-col justify-between min-h-[270px]">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center mb-6">
+                <svg class="w-7 h-7 text-[#ccff00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-xl mb-3">Website Security</h3>
+              <p class="text-white/65 text-sm leading-relaxed">
+                Malware and redirect cleanup, SSL &amp; .htaccess hardening, firewall configuration, and access protection for exposed sites.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 text-xs font-medium text-[#ccff00]">
+              Hardening · Cleanup · SSL Rules
+            </div>
+          </article>
+        </div>
+
+        <!-- Compact Tech Stack Strip -->
+        <div class="mt-10 pt-8 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <span class="text-xs font-semibold tracking-[0.12em] text-white/50">CORE TECH STACK</span>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="px-4 py-1.5 rounded-full border border-white/15 bg-white/[0.04] text-sm font-medium text-white">PHP / MySQL</span>
+            <span class="px-4 py-1.5 rounded-full border border-white/15 bg-white/[0.04] text-sm font-medium text-white">WordPress</span>
+            <span class="px-4 py-1.5 rounded-full border border-white/15 bg-white/[0.04] text-sm font-medium text-white">React</span>
+            <span class="px-4 py-1.5 rounded-full border border-white/15 bg-white/[0.04] text-sm font-medium text-white">HTML / CSS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ABOUT / EXPERIENCE SECTION ==================== -->
+    <section id="about" class="aurora-about py-20 sm:py-28">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Top Right Pill Badge -->
+        <div class="flex justify-end mb-8">
+          <div class="inline-flex items-center gap-2 pr-4 pl-1.5 py-1.5 rounded-full border border-black/25 bg-white/60 backdrop-blur-sm text-xs sm:text-sm font-medium">
+            <span class="w-6 h-6 rounded-full border border-black/30 flex items-center justify-center">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14"></path>
+                <path d="m19 12-7 7-7-7"></path>
+              </svg>
+            </span>
+            <span>About</span>
+          </div>
+        </div>
+
+        <!-- Centered Bold Heading -->
+        <div class="text-center max-w-4xl mx-auto">
+          <h2 class="font-display font-extrabold text-[clamp(2.2rem,5.2vw,4.2rem)] leading-[1.15] tracking-[-0.035em] text-[#08090a]">
+            I've been <span class="word-pill">Developing</span><br />
+            Websites with <span class="word-pill">Impact</span>
+          </h2>
+          <p class="mt-6 text-base sm:text-lg text-[#1f2937] max-w-2xl mx-auto leading-relaxed font-medium">
+            Clean, human-coded architecture and direct client communication—from first scope call to final deployment, without agency layers or unnecessary complexity.
+          </p>
+        </div>
+
+        <!-- TECH & TOOLS Rotated Pill Badges Cluster -->
+        <div class="mt-16 flex flex-col lg:flex-row items-center justify-between gap-10">
+          <div class="text-xs font-extrabold tracking-[0.14em] text-[#08090a] shrink-0 text-center lg:text-left">
+            TECH &amp;<br class="hidden lg:inline" /> TOOLS
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-end gap-3.5 sm:gap-4 max-w-4xl">
+            <span class="capsule-badge px-7 py-3.5 rounded-full bg-[#08090a] text-white font-display font-bold text-sm sm:text-base border border-black shadow-md -rotate-3">
+              PHP / MySQL
+            </span>
+            <span class="capsule-badge px-7 py-3.5 rounded-full bg-white text-[#08090a] font-display font-bold text-sm sm:text-base border border-black/80 shadow-sm rotate-2">
+              WordPress
+            </span>
+            <span class="capsule-badge px-7 py-3.5 rounded-full bg-white text-[#08090a] font-display font-bold text-sm sm:text-base border border-black/80 shadow-sm -rotate-2">
+              React
+            </span>
+            <span class="capsule-badge px-7 py-3.5 rounded-full bg-[#08090a] text-white font-display font-bold text-sm sm:text-base border border-black shadow-md rotate-3">
+              HTML / CSS
+            </span>
+            <span class="capsule-badge px-7 py-3.5 rounded-full bg-white text-[#08090a] font-display font-bold text-sm sm:text-base border border-black/80 shadow-sm rotate-1">
+              Security &amp; SSL
+            </span>
+            <span class="capsule-badge px-7 py-3.5 rounded-full bg-[#ccff00] text-[#08090a] font-display font-bold text-sm sm:text-base border border-black shadow-md -rotate-2">
+              CRM &amp; Portals
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. MY WORK PROCESS SECTION (PITCH BLACK CARD) ==================== -->
+    <section id="process" class="px-3 sm:px-6 lg:px-8">
+      <div class="max-w-[1380px] mx-auto bg-pitch text-white rounded-[28px] px-6 py-14 sm:px-12 sm:py-20 lg:px-16">
+        <!-- Header Row -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-12">
+          <div class="inline-flex items-center gap-2.5 pr-4 pl-1.5 py-1.5 rounded-full border border-white/25 text-xs sm:text-sm font-medium w-fit">
+            <span class="w-6 h-6 rounded-full border border-white/30 flex items-center justify-center">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14"></path>
+                <path d="m19 12-7 7-7-7"></path>
+              </svg>
+            </span>
+            <span>Work Process</span>
+          </div>
+
+          <h2 class="font-display font-bold text-[clamp(2rem,4vw,3.1rem)] tracking-[-0.03em]">
+            My Work Process
+          </h2>
+        </div>
+
+        <!-- 2x2 Grid of Process Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7">
+          <!-- 01 Discovery -->
+          <div class="bg-[#121417] border border-white/[0.08] rounded-[24px] p-7 sm:p-9 flex flex-col justify-between min-h-[250px] hover:border-white/20 transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-6">
+                <span class="px-4 py-1.5 rounded-full bg-[#a7f3d0] text-[#08090a] font-display font-bold text-sm">
+                  01 Discovery
+                </span>
+                <a href="#contact" class="text-xs sm:text-sm font-medium text-white/75 hover:text-[#ccff00] transition-colors inline-flex items-center gap-1.5">
+                  &rarr; Read More
+                </a>
+              </div>
+              <p class="text-white/70 text-sm sm:text-[15px] leading-relaxed">
+                Every project starts with a focused call to map out your goals, target audience, required pages or portal modules, and technical constraints before any code is written.
+              </p>
+            </div>
+          </div>
+
+          <!-- 02 Strategy (BRIGHT NEON LIME & TILTED!) -->
+          <div class="strategy-tilt bg-[#ccff00] text-[#08090a] rounded-[24px] p-7 sm:p-9 flex flex-col justify-between min-h-[250px] shadow-xl">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-6">
+                <span class="px-4 py-1.5 rounded-full bg-[#08090a] text-white font-display font-bold text-sm">
+                  02 Strategy
+                </span>
+                <a href="#contact" class="text-xs sm:text-sm font-semibold text-[#08090a] hover:opacity-70 transition-opacity inline-flex items-center gap-1.5">
+                  &rarr; Read More
+                </a>
+              </div>
+              <p class="text-[#08090a]/90 text-sm sm:text-[15px] leading-relaxed font-medium">
+                I choose the leanest stack for the job—static HTML/React for speed, WordPress for easy edits, or PHP/MySQL for custom CRMs—with a clear milestone plan and fixed scope.
+              </p>
+            </div>
+          </div>
+
+          <!-- 03 Design & Build -->
+          <div class="bg-[#121417] border border-white/[0.08] rounded-[24px] p-7 sm:p-9 flex flex-col justify-between min-h-[250px] hover:border-white/20 transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-6">
+                <span class="px-4 py-1.5 rounded-full bg-[#a7f3d0] text-[#08090a] font-display font-bold text-sm">
+                  03 Design &amp; Build
+                </span>
+                <a href="#contact" class="text-xs sm:text-sm font-medium text-white/75 hover:text-[#ccff00] transition-colors inline-flex items-center gap-1.5">
+                  &rarr; Read More
+                </a>
+              </div>
+              <p class="text-white/70 text-sm sm:text-[15px] leading-relaxed">
+                Clean, responsive UI and solid backend logic built with staging previews along the way—so you can review every screen on desktop and mobile directly.
+              </p>
+            </div>
+          </div>
+
+          <!-- 04 Launch & Security -->
+          <div class="bg-[#121417] border border-white/[0.08] rounded-[24px] p-7 sm:p-9 flex flex-col justify-between min-h-[250px] hover:border-white/20 transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-6">
+                <span class="px-4 py-1.5 rounded-full bg-[#a7f3d0] text-[#08090a] font-display font-bold text-sm">
+                  04 Launch &amp; Security
+                </span>
+                <a href="#contact" class="text-xs sm:text-sm font-medium text-white/75 hover:text-[#ccff00] transition-colors inline-flex items-center gap-1.5">
+                  &rarr; Read More
+                </a>
+              </div>
+              <p class="text-white/70 text-sm sm:text-[15px] leading-relaxed">
+                Smooth deployment with SSL, .htaccess hardening, basic SEO checks, cross-device QA, and a clean handover so your site stays fast and protected.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. TESTIMONIALS SECTION ==================== -->
+    <section id="testimonials" class="aurora-testimonials py-20 sm:py-28">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Top Pill Badge -->
+        <div class="inline-flex items-center gap-2 pr-4 pl-1.5 py-1.5 rounded-full border border-black/25 bg-white/60 backdrop-blur-sm text-xs sm:text-sm font-medium mb-6">
+          <span class="w-6 h-6 rounded-full border border-black/30 flex items-center justify-center">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14"></path>
+              <path d="m19 12-7 7-7-7"></path>
+            </svg>
+          </span>
+          <span>Testimonials</span>
+        </div>
+
+        <!-- Heading -->
+        <h2 class="font-display font-extrabold text-[clamp(2.2rem,5vw,3.8rem)] leading-[1.1] tracking-[-0.035em] text-[#08090a]">
+          Client <span class="word-pill">Talking</span>
+        </h2>
+        <p class="mt-4 text-sm sm:text-base text-[#1f2937] max-w-md font-medium">
+          Feedback from founders and business owners I've worked with on websites, custom portals, and security cleanups.
+        </p>
+
+        <!-- Interactive Slider Area -->
+        <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Left Controls + Avatar -->
+          <div class="lg:col-span-5 flex items-center gap-5 sm:gap-7">
+            <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+              <button id="testPrev" aria-label="Previous testimonial" class="w-11 h-11 rounded-full border border-black/30 bg-white/80 hover:bg-[#08090a] hover:text-white flex items-center justify-center transition-colors">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 12H5"></path>
+                  <path d="m11 18-6-6 6-6"></path>
+                </svg>
+              </button>
+              <button id="testNext" aria-label="Next testimonial" class="w-11 h-11 rounded-full border border-black/30 bg-white/80 hover:bg-[#08090a] hover:text-white flex items-center justify-center transition-colors">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"></path>
+                  <path d="m13 6 6 6-6 6"></path>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Avatar Card -->
+            <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl overflow-hidden border-2 border-[#08090a] bg-[#e5e7eb] shadow-md shrink-0">
+              <img id="testAvatar" src="https://placehold.co/300x300/ccff00/08090a?text=AM" alt="Client avatar" onerror="this.src='https://placehold.co/300x300/08090a/ccff00?text=CL'" class="w-full h-full object-cover" />
+            </div>
+          </div>
+
+          <!-- Right Pitch-Black Quote Card -->
+          <div class="lg:col-span-7 bg-pitch text-white rounded-[24px] p-8 sm:p-10 shadow-xl min-h-[210px] flex flex-col justify-between transition-opacity duration-200" id="testCard">
+            <div>
+              <div id="testTag" class="inline-block text-xs font-semibold tracking-[0.12em] text-[#ccff00] mb-4">
+                // E-COMMERCE &amp; SPEED
+              </div>
+              <p id="testQuote" class="text-base sm:text-lg leading-relaxed text-white/90 font-medium">
+                "Ritesh rebuilt our slow store into a clean, fast website and fixed our checkout flow in under two weeks. Direct communication and zero fluff from start to launch."
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between gap-4">
+              <div>
+                <div id="testName" class="font-display font-bold text-base text-white">Ankit Mehta</div>
+                <div id="testRole" class="text-xs sm:text-sm text-white/60">Founder, Retail Brand</div>
+              </div>
+              <div id="testCounter" class="text-xs font-mono text-white/45">01 / 03</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. FINAL CTA / FOOTER SECTION ==================== -->
+    <section id="contact" class="px-3 sm:px-6 lg:px-8 pb-8">
+      <div class="max-w-[1380px] mx-auto bg-pitch text-white rounded-[28px] px-6 pt-16 pb-10 sm:px-12 sm:pt-20 sm:pb-12 lg:px-16">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 pr-4 pl-1.5 py-1.5 rounded-full border border-white/25 text-xs sm:text-sm font-medium mb-6">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#ccff00] ml-1.5"></span>
+            <span>Available for freelance projects</span>
+          </div>
+
+          <h2 class="font-display font-extrabold text-[clamp(2.2rem,5vw,4rem)] leading-[1.08] tracking-[-0.035em]">
+            Take a look at your next project.
+            <span class="text-[#ccff00]">Ready to build?</span>
+          </h2>
+
+          <p class="mt-5 text-white/65 text-base sm:text-lg max-w-xl leading-relaxed">
+            Whether you need a new website, a custom CRM or partner portal, or urgent website security cleanup—send a quick message and I'll reply with a clear plan.
+          </p>
+
+          <!-- Direct Contact Pill Buttons -->
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a href="mailto:ritesh28022000@gmail.com" class="group inline-flex items-center gap-3 pl-2 pr-6 py-2 rounded-full bg-[#ccff00] text-[#08090a] hover:bg-white transition-colors font-semibold text-sm sm:text-[15px]">
+              <span class="w-9 h-9 rounded-full bg-[#08090a] text-[#ccff00] flex items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </span>
+              <span>Email me</span>
+            </a>
+
+            <a href="https://wa.me/916201853770" target="_blank" rel="noopener" class="group inline-flex items-center gap-3 pl-2 pr-6 py-2 rounded-full border border-white/30 text-white hover:border-[#ccff00] hover:text-[#ccff00] transition-colors font-semibold text-sm sm:text-[15px]">
+              <span class="w-9 h-9 rounded-full border border-white/30 group-hover:border-[#ccff00] flex items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+              </span>
+              <span>WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Clean Footer Bar -->
+        <footer class="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-white/55">
+          <div class="font-display font-bold text-white tracking-tight">RITESH.DEV</div>
+          <div>&copy; 2026 Ritesh Kumar &mdash; Freelance Web Developer.</div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', !isHidden);
+      menuIconClose.classList.toggle('hidden', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // Services Horizontal Carousel Arrows
+    const servicesTrack = document.getElementById('servicesTrack');
+    const servicesPrev = document.getElementById('servicesPrev');
+    const servicesNext = document.getElementById('servicesNext');
+
+    function getScrollAmount() {
+      const card = servicesTrack.querySelector('article');
+      return card ? card.offsetWidth + 20 : 340;
+    }
+
+    servicesPrev.addEventListener('click', () => {
+      servicesTrack.scrollBy({ left: -getScrollAmount(), behavior: 'smooth' });
+    });
+
+    servicesNext.addEventListener('click', () => {
+      servicesTrack.scrollBy({ left: getScrollAmount(), behavior: 'smooth' });
+    });
+
+    // Interactive Testimonial Slider
+    const testimonials = [
+      {
+        tag: '// E-COMMERCE & SPEED',
+        quote: '"Ritesh rebuilt our slow store into a clean, fast website and fixed our checkout flow in under two weeks. Direct communication and zero fluff from start to launch."',
+        name: 'Ankit Mehta',
+        role: 'Founder, Retail Brand',
+        avatar: 'https://placehold.co/300x300/ccff00/08090a?text=AM',
+      },
+      {
+        tag: '// CUSTOM CRM & PORTAL',
+        quote: '"We needed a straightforward PHP/MySQL partner portal to track leads and commissions. Ritesh scoped it clearly, delivered on time, and handed over clean code."',
+        name: 'Priya Nair',
+        role: 'Operations Lead, B2B Services',
+        avatar: 'https://placehold.co/300x300/a7f3d0/08090a?text=PN',
+      },
+      {
+        tag: '// WEBSITE SECURITY CLEANUP',
+        quote: '"Our WordPress site was hit with spam redirects right before a campaign. Ritesh cleaned it up, locked down SSL and .htaccess rules, and got us back online safely."',
+        name: 'Vikram Sharma',
+        role: 'Director, Consulting Studio',
+        avatar: 'https://placehold.co/300x300/08090a/ccff00?text=VS',
+      }
+    ];
+
+    let currentTestimonial = 0;
+    const testCard = document.getElementById('testCard');
+    const testTag = document.getElementById('testTag');
+    const testQuote = document.getElementById('testQuote');
+    const testName = document.getElementById('testName');
+    const testRole = document.getElementById('testRole');
+    const testAvatar = document.getElementById('testAvatar');
+    const testCounter = document.getElementById('testCounter');
+
+    function renderTestimonial(index) {
+      const item = testimonials[index];
+      testCard.style.opacity = '0.35';
+      setTimeout(() => {
+        testTag.textContent = item.tag;
+        testQuote.textContent = item.quote;
+        testName.textContent = item.name;
+        testRole.textContent = item.role;
+        testAvatar.src = item.avatar;
+        testCounter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(testimonials.length).padStart(2, '0')}`;
+        testCard.style.opacity = '1';
+      }, 150);
+    }
+
+    document.getElementById('testPrev').addEventListener('click', () => {
+      currentTestimonial = (currentTestimonial - 1 + testimonials.length) % testimonials.length;
+      renderTestimonial(currentTestimonial);
+    });
+
+    document.getElementById('testNext').addEventListener('click', () => {
+      currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+      renderTestimonial(currentTestimonial);
+    });
+  </script>
+</body>
+</html>
